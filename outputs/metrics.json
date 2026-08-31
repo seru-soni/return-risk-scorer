@@ -1,0 +1,100 @@
+{
+  "cost_assumptions": {
+    "cost_per_false_positive_inr": 45.0,
+    "cost_per_false_negative_inr": 260.0,
+    "fn_to_fp_cost_ratio": 5.777777777777778
+  },
+  "dataset_splits": {
+    "total_rows": 6000,
+    "train_rows": 3600,
+    "val_rows": 1200,
+    "test_rows": 1200
+  },
+  "tuned_threshold": 0.15000000000000002,
+  "logistic_regression_baseline": {
+    "threshold": 0.5,
+    "precision": 0.639344262295082,
+    "recall": 0.42207792207792205,
+    "f1": 0.5084745762711864,
+    "roc_auc": 0.7143942326869156,
+    "pr_auc": 0.5986588304091577,
+    "confusion_matrix": {
+      "tn": 628,
+      "fp": 110,
+      "fn": 267,
+      "tp": 195
+    },
+    "total_cost_inr": 74370.0
+  },
+  "random_forest_default_threshold": {
+    "threshold": 0.5,
+    "precision": 0.6291390728476821,
+    "recall": 0.41125541125541126,
+    "f1": 0.4973821989528796,
+    "roc_auc": 0.7191279813231033,
+    "pr_auc": 0.5941130986982581,
+    "confusion_matrix": {
+      "tn": 626,
+      "fp": 112,
+      "fn": 272,
+      "tp": 190
+    },
+    "total_cost_inr": 75760.0
+  },
+  "random_forest_cost_tuned": {
+    "threshold": 0.15000000000000002,
+    "precision": 0.39328743545611017,
+    "recall": 0.9891774891774892,
+    "f1": 0.562807881773399,
+    "roc_auc": 0.7191279813231033,
+    "pr_auc": 0.5941130986982581,
+    "confusion_matrix": {
+      "tn": 33,
+      "fp": 705,
+      "fn": 5,
+      "tp": 457
+    },
+    "total_cost_inr": 33025.0
+  },
+  "cost_comparison": {
+    "flag_nothing": {
+      "description": "Flag Nothing (Allow all orders unconditionally)",
+      "fp": 0,
+      "fn": 462,
+      "tp": 0,
+      "tn": 738,
+      "total_cost_inr": 120120.0
+    },
+    "flag_everything": {
+      "description": "Flag Everything (Review all orders indiscriminately)",
+      "fp": 738,
+      "fn": 0,
+      "tp": 462,
+      "tn": 0,
+      "total_cost_inr": 33210.0
+    },
+    "rf_default_threshold": {
+      "description": "Random Forest at Standard Threshold (0.50)",
+      "threshold": 0.5,
+      "fp": 112,
+      "fn": 272,
+      "tp": 190,
+      "tn": 626,
+      "total_cost_inr": 75760.0
+    },
+    "rf_cost_tuned_threshold": {
+      "description": "Random Forest at Cost-Tuned Threshold (0.1500)",
+      "threshold": 0.15000000000000002,
+      "fp": 705,
+      "fn": 5,
+      "tp": 457,
+      "tn": 33,
+      "total_cost_inr": 33025.0
+    }
+  },
+  "savings": {
+    "vs_flag_nothing_pct": 72.50666000666001,
+    "vs_flag_everything_pct": 0.5570611261668172,
+    "vs_default_threshold_pct": 56.408394931362196
+  }
+}
